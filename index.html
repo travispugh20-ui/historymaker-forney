@@ -81,6 +81,12 @@
       font-size: clamp(1.1rem, 2.2vw, 1.35rem);
       font-weight: 600;
       max-width: 34rem;
+      margin: 0 0 0.35rem;
+    }
+    .paid-by {
+      font-size: 1.05rem;
+      font-weight: 600;
+      max-width: 34rem;
       margin: 0 0 1.4rem;
     }
     .hero p.lead {
@@ -204,7 +210,27 @@
     }
     .ask { margin: 0 0 0.9rem; font-weight: 600; }
     .home-meta { font-size: 0.92rem; color: var(--muted); margin: 0 0 0.8rem; }
-    section.why, section.lead-flow { padding: 0 0 2.6rem; }
+    section.why, section.touring, section.lead-flow { padding: 0 0 2.6rem; }
+    .touring .pull {
+      font-family: Fraunces, Georgia, serif;
+      font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 0 0 1.1rem;
+      max-width: 36rem;
+    }
+    .touring .points { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.9rem; }
+    .touring .points li {
+      background: var(--white);
+      border-left: 4px solid var(--orange);
+      padding: 0.9rem 1rem 0.95rem 1.1rem;
+      max-width: 44rem;
+    }
+    .touring .register-note {
+      margin: 1.15rem 0 0;
+      font-weight: 600;
+      max-width: 40rem;
+    }
     section h2 {
       font-family: Fraunces, Georgia, serif;
       font-size: clamp(1.5rem, 3vw, 2rem);
@@ -342,6 +368,7 @@
         <p class="eyebrow">East DFW new homes</p>
         <h1>The builder is represented. Shouldn’t you be?</h1>
         <p class="fee-line">Expert guidance from your own broker. Builders and sellers cover broker fees.</p>
+        <p class="paid-by">I’m paid by the builder, not you.</p>
         <p class="lead">The sales team in the model home works for the builder. Travis Pugh, Broker, works for you: comparing homes, walking through the builder’s contract, and asking about every incentive that actually applies.</p>
         <div class="hero-actions">
           <a class="btn" id="book-showing-hero" href="#book">Book a showing</a>
@@ -417,6 +444,17 @@
           He will ask which current offers actually apply to the home you want. Registering before the first visit helps protect that relationship.
         </li>
       </ul>
+    </section>
+
+    <section class="touring wrap" aria-labelledby="touring-heading">
+      <h2 id="touring-heading">Touring on your own? Still have a broker.</h2>
+      <p class="pull">You don’t need me at every tour. You need me on the paperwork.</p>
+      <ul class="points">
+        <li>Touring on your own? You can still have a broker in your corner. I’ll review the builder’s contract, handle the back-and-forth, and keep your closing on track.</li>
+        <li>Shop on your schedule. I’ll step in where it counts: the contract, the negotiation, and getting you to closing.</li>
+        <li>Like the house? Before you sign the builder’s paperwork, have your own broker look it over.</li>
+      </ul>
+      <p class="register-note">Register with me before your first visit so the builder recognizes me as your broker.</p>
     </section>
 
     <section class="lead-flow wrap" aria-labelledby="lead-heading">

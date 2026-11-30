@@ -399,6 +399,66 @@
       text-underline-offset: 2px;
     }
     .tiny { font-size: 0.82rem; color: #C9C0B3; margin: 0.8rem 0 0; }
+
+    .btn-book {
+      text-align: center;
+      white-space: normal;
+      line-height: 1.25;
+      max-width: 100%;
+    }
+    .home-card .btn-book {
+      margin-top: 0.35rem;
+      font-size: 1.05rem;
+      padding: 0.95rem 1.2rem;
+    }
+    .home-extras {
+      grid-column: 1 / -1;
+      border-top: 1px solid var(--line);
+      padding: 1.25rem 1.35rem 1.5rem;
+      display: grid;
+      gap: 1.15rem 1.5rem;
+    }
+    .home-extras h3 {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.08rem;
+      margin: 0 0 0.45rem;
+    }
+    .home-extras ul {
+      margin: 0;
+      padding: 0 0 0 1.1rem;
+    }
+    .home-extras li { margin: 0 0 0.28rem; }
+    .facts {
+      display: grid;
+      gap: 0.35rem 1.25rem;
+      margin: 0.85rem 0 0.2rem;
+      padding: 0;
+      list-style: none;
+      font-size: 0.95rem;
+    }
+    .facts li { padding: 0.15rem 0; border-bottom: 1px solid var(--cream-deep); }
+    .facts li:last-child { border-bottom: 0; }
+    .est {
+      font-size: 0.78em;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+    .standin-note {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0.4rem 0 0;
+      max-width: 48rem;
+    }
+    .home-cta { margin: 1rem 0 0; }
+    .plan-copy { margin: 0 0 0.2rem; }
+    .home-card--alt .price { font-size: 1.55rem; }
+    .home-card--alt .home-body h2 { font-size: 1.35rem; }
+    .promo { margin: 0 0 0.9rem; }
+    @media (min-width: 800px) {
+      .home-extras { grid-template-columns: 1fr 1fr; }
+      .home-extras .span-2 { grid-column: 1 / -1; }
+    }
     @media (min-width: 800px) {
       header.site .inner { padding: 1.1rem 0; }
       .hero { padding: 3.2rem 0 2rem; }
@@ -429,45 +489,60 @@
         <p class="paid-by">I’m paid by the builder, not you.</p>
         <p class="lead">The sales team in the model home works for the builder. Travis Pugh, Broker, works for you: comparing homes, walking through the builder’s contract, and asking about every incentive that actually applies.</p>
         <div class="hero-actions">
-          <a class="btn" id="book-showing-hero" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2FOCFtLwVVFBDWTHsNOtJnE8n_Ucc-3LBQKCJVNO-17tzujjZ401m6CxseLN9mZPE-Vuayx8T4" target="_blank" rel="noopener">Book a showing</a>
+          <a class="btn btn-book js-book" id="book-showing-hero" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2FOCFtLwVVFBDWTHsNOtJnE8n_Ucc-3LBQKCJVNO-17tzujjZ401m6CxseLN9mZPE-Vuayx8T4" target="_blank" rel="noopener">Be Protected. Book with Travis Pugh</a>
           <a class="btn btn-secondary" href="#ask">Ask a question</a>
         </div>
         <p class="fine" style="margin-top:0.9rem">A conversation or a booked showing does not make you a client.</p>
       </div>
     </section>
 
-    <section class="wrap" aria-labelledby="home-heading">
-      <article class="home-card">
+    <section class="wrap" id="homes" aria-labelledby="home-heading">
+      <article class="home-card" id="gracehill">
         <div class="photo-col">
           <figure class="photo-main">
-            <img id="main-photo" src="assets/photos/web/1716_exterior.jpg" alt="Olive III elevation, a single-story light-brick home with a two-car garage">
+            <img class="js-main-photo" src="assets/photos/web/1716_exterior.jpg" alt="Representative image: Olive III elevation, a single-story light-brick home with a two-car garage">
           </figure>
           <div class="gallery" role="list">
-            <button type="button" aria-current="true" data-src="assets/photos/web/1716_exterior.jpg" data-fit="cover" data-alt="Olive III elevation, a single-story light-brick home with a two-car garage" data-cap="Olive III elevation. Photo provided by HistoryMaker Homes.">
+            <button type="button" aria-current="true" data-src="assets/photos/web/1716_exterior.jpg" data-fit="cover" data-alt="Representative image: Olive III elevation, a single-story light-brick home with a two-car garage" data-cap="Representative image: Olive III elevation. This is a plan rendering, not a photograph of 1716 Gracehill Way. Provided by HistoryMaker Homes.">
               <img src="assets/photos/web/1716_exterior_thumb.jpg" alt="">
             </button>
-            <button type="button" data-src="assets/photos/web/1716_kitchen.jpg" data-fit="cover" data-alt="Olive III kitchen with an island and light gray cabinets" data-cap="Olive III kitchen. Builder plan photo; interiors were photographed in an example home.">
+            <button type="button" data-src="assets/photos/web/1716_kitchen.jpg" data-fit="cover" data-alt="Representative image: Olive III kitchen with an island and light gray cabinets" data-cap="Representative image: kitchen of the Olive III plan, photographed in an example home, not 1716 Gracehill Way. Provided by HistoryMaker Homes.">
               <img src="assets/photos/web/1716_kitchen.jpg" alt="">
             </button>
-            <button type="button" data-src="assets/photos/web/1716_dining.jpg" data-fit="cover" data-alt="Olive III dining area" data-cap="Olive III dining area. Builder plan photo; interiors were photographed in an example home.">
+            <button type="button" data-src="assets/photos/web/1716_dining.jpg" data-fit="cover" data-alt="Representative image: Olive III dining area" data-cap="Representative image: dining area of the Olive III plan, photographed in an example home, not 1716 Gracehill Way. Provided by HistoryMaker Homes.">
               <img src="assets/photos/web/1716_dining.jpg" alt="">
             </button>
-            <button type="button" data-src="assets/photos/web/1716_family.jpg" data-fit="cover" data-alt="Olive III family room" data-cap="Olive III family room. Builder plan photo; interiors were photographed in an example home.">
+            <button type="button" data-src="assets/photos/web/1716_family.jpg" data-fit="cover" data-alt="Representative image: Olive III living area" data-cap="Representative image: living area of the Olive III plan, photographed in an example home, not 1716 Gracehill Way. Provided by HistoryMaker Homes.">
               <img src="assets/photos/web/1716_family.jpg" alt="">
             </button>
-            <button type="button" data-src="assets/photos/web/1716_primary.jpg" data-fit="cover" data-alt="Olive III primary bedroom" data-cap="Olive III primary bedroom. Builder plan photo; interiors were photographed in an example home.">
+            <button type="button" data-src="assets/photos/web/1716_study.jpg" data-fit="cover" data-alt="Representative image: Olive III study" data-cap="Representative image: study of the Olive III plan, photographed in an example home, not 1716 Gracehill Way. Provided by HistoryMaker Homes.">
+              <img src="assets/photos/web/1716_study.jpg" alt="">
+            </button>
+            <button type="button" data-src="assets/photos/web/1716_primary.jpg" data-fit="cover" data-alt="Representative image: Olive III primary bedroom" data-cap="Representative image: primary bedroom of the Olive III plan, photographed in an example home, not 1716 Gracehill Way. Provided by HistoryMaker Homes.">
               <img src="assets/photos/web/1716_primary.jpg" alt="">
             </button>
-            <button type="button" data-src="assets/photos/web/1716_floorplan.jpg" data-fit="contain" data-alt="Olive III floor plan" data-cap="Olive III floor plan for 1716 Gracehill Way. Provided by HistoryMaker Homes.">
+            <button type="button" data-src="assets/photos/web/1716_primary_bath.jpg" data-fit="cover" data-alt="Representative image: Olive III primary bathroom" data-cap="Representative image: primary bathroom of the Olive III plan, photographed in an example home, not 1716 Gracehill Way. Provided by HistoryMaker Homes.">
+              <img src="assets/photos/web/1716_primary_bath.jpg" alt="">
+            </button>
+            <button type="button" data-src="assets/photos/web/1716_closet.jpg" data-fit="cover" data-alt="Representative image: Olive III walk-in closet" data-cap="Representative image: walk-in closet of the Olive III plan, photographed in an example home, not 1716 Gracehill Way. Provided by HistoryMaker Homes.">
+              <img src="assets/photos/web/1716_closet.jpg" alt="">
+            </button>
+            <button type="button" data-src="assets/photos/web/1716_bedroom.jpg" data-fit="cover" data-alt="Representative image: a secondary bedroom in the Olive III plan" data-cap="Representative image: a secondary bedroom in the Olive III plan, photographed in an example home, not 1716 Gracehill Way. Provided by HistoryMaker Homes.">
+              <img src="assets/photos/web/1716_bedroom.jpg" alt="">
+            </button>
+            <button type="button" data-src="assets/photos/web/1716_utility.jpg" data-fit="cover" data-alt="Representative image: Olive III utility room" data-cap="Representative image: utility room of the Olive III plan, photographed in an example home, not 1716 Gracehill Way. Provided by HistoryMaker Homes.">
+              <img src="assets/photos/web/1716_utility.jpg" alt="">
+            </button>
+            <button type="button" data-src="assets/photos/web/1716_floorplan.jpg" data-fit="contain" data-alt="Floor plan for 1716 Gracehill Way, the Olive III" data-cap="Floor plan for 1716 Gracehill Way as published by HistoryMaker Homes. Dimensions are approximate and subject to change.">
               <img src="assets/photos/web/1716_floorplan.jpg" alt="">
             </button>
           </div>
-          <p class="photo-cap" id="photo-cap">Olive III elevation. Photo provided by HistoryMaker Homes.</p>
+          <p class="photo-cap">Representative image: Olive III elevation. This is a plan rendering, not a photograph of 1716 Gracehill Way. Provided by HistoryMaker Homes.</p>
         </div>
         <div class="home-body">
           <div class="status">Ready now</div>
           <h2 id="home-heading">1716 Gracehill Way, Forney</h2>
-          <p class="home-meta">Devonshire · Olive III · single-story</p>
+          <p class="home-meta">Devonshire · HistoryMaker Olive III · single-story · Lot 2, Block 11</p>
           <p class="price">$354,900</p>
           <p class="was">Builder listed a prior price of <s>$378,291</s>. Price and availability as of Nov 30, 2026; subject to change.</p>
           <ul class="specs">
@@ -476,10 +551,166 @@
             <li>2,186 sq ft</li>
             <li>2-car garage</li>
           </ul>
-          <p class="ask">Ask about current incentives. Offers change often and apply to select homes.</p>
-          <p class="fine"><a href="https://www.historymaker.com/new-homes/dallas-fort-worth/forney/devonshire/1716-gracehill-way-86">View the builder’s listing</a> · Tour it with Travis Pugh, Broker, in your corner.</p>
+          <ul class="facts">
+            <li>Lot size: about 50 ft wide, roughly 6,000 sq ft <span class="est">(est.)</span></li>
+            <li>HOA dues: $780 per year <span class="est">(est.)</span></li>
+            <li>Property tax rate: 2.75% <span class="est">(est.)</span></li>
+            <li>PID / MUD: Kaufman County MUD; district for this lot not confirmed <span class="est">(est.)</span></li>
+            <li>School district: Forney ISD <span class="est">(est.)</span></li>
+          </ul>
+          <p class="promo">The builder’s published offer, as of Nov 30, 2026, includes up to $50,000 in flex cash plus a move-in package valued at $3,800. Offers change often, apply to select homes, and may have conditions — including use of a builder-affiliated lender or title company. Not everyone qualifies. Ask about current incentives on this home.</p>
+          <p class="plan-copy">This single-story Olive III has 4 bedrooms, 3 bathrooms, and about 2,186 square feet. The kitchen, dining, and living areas open to one another. The primary bedroom has a private bathroom and a large walk-in closet. A flexible room can be used as a study or office. The builder lists a third-car garage as a plan option; this address is shown with a 2-car garage.</p>
+          <p class="home-cta"><a class="btn btn-book js-book" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2FOCFtLwVVFBDWTHsNOtJnE8n_Ucc-3LBQKCJVNO-17tzujjZ401m6CxseLN9mZPE-Vuayx8T4" target="_blank" rel="noopener">Be Protected. Book with Travis Pugh</a></p>
+        </div>
+        <div class="home-extras">
+          <div>
+            <h3>Plan features</h3>
+            <ul>
+              <li>Open kitchen, dining, and living area</li>
+              <li>Primary suite with bathroom and large walk-in closet</li>
+              <li>Flexible room for a study or office</li>
+              <li>Single-story layout; 2-car garage on this home</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Included features and finishes</h3>
+            <ul>
+              <li>Granite kitchen countertops</li>
+              <li>Spacious pantry</li>
+              <li>Whirlpool kitchen appliances, including an ENERGY STAR dishwasher</li>
+              <li>Gas appliances</li>
+              <li>Rheem high-efficiency tankless gas water heater</li>
+              <li>Radiant barrier roof decking</li>
+              <li>Energy-efficient construction standards</li>
+              <li>Full-yard programmable irrigation with rain and freeze sensors</li>
+              <li>Home technology options</li>
+              <li>Builder warranty on a new home</li>
+            </ul>
+            <p class="fine">These items were published as standard on HistoryMaker homes in Devonshire as of Nov 30, 2026. Confirm what is included at this address before you buy.</p>
+          </div>
+          <div>
+            <h3>Community and HOA amenities</h3>
+            <ul>
+              <li>Amenity center and clubhouse <span class="est">(est.)</span></li>
+              <li>Resort-style pool <span class="est">(est.)</span></li>
+              <li>Sports courts <span class="est">(est.)</span></li>
+              <li>Dog park <span class="est">(est.)</span></li>
+              <li>Event lawn <span class="est">(est.)</span></li>
+              <li>Fishing ponds and hike-and-bike trails <span class="est">(est.)</span></li>
+            </ul>
+            <p class="fine">HistoryMaker’s community page listed these amenities as of Nov 30, 2026. Whether each is HOA-operated, and what access the dues cover, is not confirmed, so they are marked as estimates.</p>
+          </div>
+          <div>
+            <h3>Model home and hours</h3>
+            <p>1712 Coachman Drive, Forney, TX 75126.</p>
+            <dl class="hours">
+              <dt>Hours (Central Time)</dt>
+              <dd>Monday–Saturday, 10:00 a.m.–6:00 p.m.</dd>
+              <dd>Sunday, 12:00 p.m.–6:00 p.m.</dd>
+            </dl>
+            <p class="fine">Hours as published by HistoryMaker on Nov 30, 2026, and can change. Register with Travis before your first visit so the builder recognizes him as your broker.</p>
+          </div>
+          <p class="home-cta span-2"><a class="btn btn-book js-book" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2FOCFtLwVVFBDWTHsNOtJnE8n_Ucc-3LBQKCJVNO-17tzujjZ401m6CxseLN9mZPE-Vuayx8T4" target="_blank" rel="noopener">Be Protected. Book with Travis Pugh</a></p>
         </div>
       </article>
+
+      <article class="home-card home-card--alt" id="cider-mill">
+        <div class="photo-col">
+          <figure class="photo-main">
+            <img class="js-main-photo" src="assets/photos/web/1206_exterior.jpg" alt="Representative image: Sequoia II elevation, a two-story brick home with a two-car garage">
+          </figure>
+          <div class="gallery" role="list">
+            <button type="button" aria-current="true" data-src="assets/photos/web/1206_exterior.jpg" data-fit="cover" data-alt="Representative image: Sequoia II elevation, a two-story brick home with a two-car garage" data-cap="Representative image: Sequoia II elevation. This is a plan rendering, not a photograph of 1206 Cider Mill Lane. Provided by HistoryMaker Homes.">
+              <img src="assets/photos/web/1206_exterior_thumb.jpg" alt="">
+            </button>
+            <button type="button" data-src="assets/photos/web/1206_kitchen.jpg" data-fit="cover" data-alt="Representative image: Sequoia II kitchen" data-cap="Representative image: kitchen of the Sequoia II plan, photographed in an example home, not 1206 Cider Mill Lane. Provided by HistoryMaker Homes.">
+              <img src="assets/photos/web/1206_kitchen.jpg" alt="">
+            </button>
+            <button type="button" data-src="assets/photos/web/1206_dining.jpg" data-fit="cover" data-alt="Representative image: Sequoia II dining area" data-cap="Representative image: dining area of the Sequoia II plan, photographed in an example home, not 1206 Cider Mill Lane. Provided by HistoryMaker Homes.">
+              <img src="assets/photos/web/1206_dining.jpg" alt="">
+            </button>
+            <button type="button" data-src="assets/photos/web/1206_family.jpg" data-fit="cover" data-alt="Representative image: Sequoia II living area" data-cap="Representative image: living area of the Sequoia II plan, photographed in an example home, not 1206 Cider Mill Lane. Provided by HistoryMaker Homes.">
+              <img src="assets/photos/web/1206_family.jpg" alt="">
+            </button>
+            <button type="button" data-src="assets/photos/web/1206_primary.jpg" data-fit="cover" data-alt="Representative image: Sequoia II primary bedroom" data-cap="Representative image: primary bedroom of the Sequoia II plan, photographed in an example home, not 1206 Cider Mill Lane. Provided by HistoryMaker Homes.">
+              <img src="assets/photos/web/1206_primary.jpg" alt="">
+            </button>
+            <button type="button" data-src="assets/photos/web/1206_game.jpg" data-fit="cover" data-alt="Representative image: Sequoia II game room" data-cap="Representative image: game room of the Sequoia II plan, photographed in an example home, not 1206 Cider Mill Lane. Provided by HistoryMaker Homes.">
+              <img src="assets/photos/web/1206_game.jpg" alt="">
+            </button>
+            <button type="button" data-src="assets/photos/web/1206_floorplan_1.jpg" data-fit="contain" data-alt="First-floor plan for 1206 Cider Mill Lane, the Sequoia II" data-cap="First-floor plan for 1206 Cider Mill Lane as published by HistoryMaker Homes. Dimensions are approximate and subject to change.">
+              <img src="assets/photos/web/1206_floorplan_1.jpg" alt="">
+            </button>
+            <button type="button" data-src="assets/photos/web/1206_floorplan_2.jpg" data-fit="contain" data-alt="Second-floor plan for 1206 Cider Mill Lane, the Sequoia II" data-cap="Second-floor plan for 1206 Cider Mill Lane as published by HistoryMaker Homes. Dimensions are approximate and subject to change.">
+              <img src="assets/photos/web/1206_floorplan_2.jpg" alt="">
+            </button>
+          </div>
+          <p class="photo-cap">Representative image: Sequoia II elevation. This is a plan rendering, not a photograph of 1206 Cider Mill Lane. Provided by HistoryMaker Homes.</p>
+        </div>
+        <div class="home-body">
+          <div class="status">Ready now</div>
+          <h2>1206 Cider Mill Lane, Forney</h2>
+          <p class="home-meta">Devonshire · HistoryMaker Sequoia II · two-story · Lot 36, Block 18</p>
+          <p class="price">$374,900</p>
+          <p class="was">Builder listed a prior price of <s>$403,939</s>. Price and availability as of Nov 30, 2026; subject to change.</p>
+          <ul class="specs">
+            <li>4 bedrooms</li>
+            <li>3 bathrooms</li>
+            <li>2,313 sq ft</li>
+            <li>2-car garage</li>
+          </ul>
+          <ul class="facts">
+            <li>Lot size: about 50 ft wide, roughly 6,000 sq ft <span class="est">(est.)</span></li>
+            <li>HOA dues: $780 per year <span class="est">(est.)</span></li>
+            <li>Property tax rate: 2.75% <span class="est">(est.)</span></li>
+            <li>PID / MUD: Kaufman County MUD; district for this lot not confirmed <span class="est">(est.)</span></li>
+            <li>School district: Forney ISD <span class="est">(est.)</span></li>
+          </ul>
+          <p class="promo">The same builder offer published as of Nov 30, 2026 — up to $50,000 in flex cash plus a move-in package valued at $3,800 — may apply to select homes. Offers change and can have conditions. Not everyone qualifies. Ask about current incentives on this home.</p>
+          <p class="plan-copy">This two-story Sequoia II has 4 bedrooms, 3 bathrooms, and about 2,313 square feet. The living and dining areas open into the kitchen. The primary bedroom and a second bedroom are on the first floor. Upstairs there is a game room. The plan includes a covered patio, with an option to extend it, and an optional fireplace in the living room. This address is shown with a 2-car garage.</p>
+          <p class="home-cta"><a class="btn btn-book js-book" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2FOCFtLwVVFBDWTHsNOtJnE8n_Ucc-3LBQKCJVNO-17tzujjZ401m6CxseLN9mZPE-Vuayx8T4" target="_blank" rel="noopener">Be Protected. Book with Travis Pugh</a></p>
+        </div>
+        <div class="home-extras">
+          <div>
+            <h3>Plan features</h3>
+            <ul>
+              <li>Open living and dining area that flows into the kitchen</li>
+              <li>Primary bedroom and a second bedroom on the first floor</li>
+              <li>Upstairs game room</li>
+              <li>Covered patio; optional patio extension and living-room fireplace</li>
+              <li>2-car garage on this home (a larger garage is a plan option)</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Included features and finishes</h3>
+            <ul>
+              <li>Granite kitchen countertops</li>
+              <li>Spacious pantry</li>
+              <li>Whirlpool kitchen appliances, including an ENERGY STAR dishwasher</li>
+              <li>Gas appliances and a Rheem tankless gas water heater</li>
+              <li>Radiant barrier roof decking and energy-efficient standards</li>
+              <li>Full-yard programmable irrigation with rain and freeze sensors</li>
+              <li>Home technology options and a builder warranty on a new home</li>
+            </ul>
+            <p class="fine">Published as standard on HistoryMaker homes in Devonshire as of Nov 30, 2026. Confirm inclusions on this address.</p>
+          </div>
+          <div>
+            <h3>Community and HOA amenities</h3>
+            <ul>
+              <li>Amenity center, clubhouse, and resort-style pool <span class="est">(est.)</span></li>
+              <li>Sports courts, dog park, and event lawn <span class="est">(est.)</span></li>
+              <li>Fishing ponds and hike-and-bike trails <span class="est">(est.)</span></li>
+            </ul>
+            <p class="fine">Same Devonshire amenity list as published on Nov 30, 2026; HOA coverage is not confirmed.</p>
+          </div>
+          <div>
+            <h3>Model home and hours</h3>
+            <p>1712 Coachman Drive, Forney, TX 75126. Monday–Saturday, 10:00 a.m.–6:00 p.m.; Sunday, 12:00 p.m.–6:00 p.m. Central Time, as published by HistoryMaker on Nov 30, 2026, and can change.</p>
+          </div>
+          <p class="home-cta span-2"><a class="btn btn-book js-book" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2FOCFtLwVVFBDWTHsNOtJnE8n_Ucc-3LBQKCJVNO-17tzujjZ401m6CxseLN9mZPE-Vuayx8T4" target="_blank" rel="noopener">Be Protected. Book with Travis Pugh</a></p>
+        </div>
+      </article>
+      <p class="standin-note" id="est-note">Estimated figures shown for illustration; confirm with Travis before you buy. Figures marked <span class="est">(est.)</span> were not confirmed by the builder’s sales team and can differ by lot.</p>
     </section>
 
     <section class="why wrap" aria-labelledby="why-heading">
@@ -528,7 +759,7 @@
           </dl>
           <p class="fine">Model home: 1712 Coachman Drive, Forney, TX 75126. Hours are as published by HistoryMaker on Nov 30, 2026, and can change.</p>
           <p style="margin-top:1rem">
-            <a class="btn" id="book-showing" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2FOCFtLwVVFBDWTHsNOtJnE8n_Ucc-3LBQKCJVNO-17tzujjZ401m6CxseLN9mZPE-Vuayx8T4" target="_blank" rel="noopener">Book a showing</a>
+            <a class="btn btn-book js-book" id="book-showing" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2FOCFtLwVVFBDWTHsNOtJnE8n_Ucc-3LBQKCJVNO-17tzujjZ401m6CxseLN9mZPE-Vuayx8T4" target="_blank" rel="noopener">Be Protected. Book with Travis Pugh</a>
           </p>
         </div>
 
@@ -1926,7 +2157,7 @@
   </div>
 </div>
 
-          <p class="note">Used only to follow up on this inquiry. Your information is not sold. Sending a message does not create a client relationship. If you share a phone number and later choose to text, standard message rates may apply; reply STOP to opt out.</p>
+          <p class="note">By submitting, you agree to be contacted by Travis Pugh, Broker by email, phone, or text about your inquiry. Msg &amp; data rates may apply. Reply STOP to opt out. See <a href="privacy.html">Privacy &amp; Terms</a>. Sending a message does not create a client relationship.</p>
 
         </div>
       </div>
@@ -1946,7 +2177,8 @@
       </p>
       <p class="legal-links">
         <a href="IABS_Travis_Pugh.pdf">Texas Real Estate Commission Information About Brokerage Services</a><br>
-        <a href="https://www.trec.texas.gov/forms/consumer-protection-notice">Texas Real Estate Commission Consumer Protection Notice</a>
+        <a href="https://www.trec.texas.gov/forms/consumer-protection-notice">Texas Real Estate Commission Consumer Protection Notice</a><br>
+        <a href="privacy.html">Privacy &amp; Terms</a>
       </p>
       <p class="tiny">Prices and availability change. No interest rate, monthly payment, or down payment is advertised here. Housing is available without regard to race, color, religion, sex, disability, familial status, or national origin. Listing photos provided by HistoryMaker Homes.</p>
     </div>
@@ -1954,28 +2186,28 @@
 
   <script>
     (function () {
-      var main = document.getElementById("main-photo");
-      var cap = document.getElementById("photo-cap");
-      var buttons = document.querySelectorAll(".gallery button");
-      buttons.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          main.src = btn.getAttribute("data-src");
-          main.alt = btn.getAttribute("data-alt") || "";
-          main.classList.toggle("contain", btn.getAttribute("data-fit") === "contain");
-          cap.textContent = btn.getAttribute("data-cap") || "";
-          buttons.forEach(function (b) { b.removeAttribute("aria-current"); });
-          btn.setAttribute("aria-current", "true");
+      document.querySelectorAll(".photo-col").forEach(function (col) {
+        var main = col.querySelector(".js-main-photo");
+        var cap = col.querySelector(".photo-cap");
+        var buttons = col.querySelectorAll(".gallery button");
+        if (!main) return;
+        buttons.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            main.src = btn.getAttribute("data-src");
+            main.alt = btn.getAttribute("data-alt") || "";
+            main.classList.toggle("contain", btn.getAttribute("data-fit") === "contain");
+            if (cap) cap.textContent = btn.getAttribute("data-cap") || "";
+            buttons.forEach(function (b) { b.removeAttribute("aria-current"); });
+            btn.setAttribute("aria-current", "true");
+          });
         });
       });
 
       var calendarUrl = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ2FOCFtLwVVFBDWTHsNOtJnE8n_Ucc-3LBQKCJVNO-17tzujjZ401m6CxseLN9mZPE-Vuayx8T4";
-      ["book-showing", "book-showing-hero"].forEach(function (id) {
-        var el = document.getElementById(id);
-        if (el) {
-          el.setAttribute("href", calendarUrl);
-          el.setAttribute("target", "_blank");
-          el.setAttribute("rel", "noopener");
-        }
+      document.querySelectorAll("a.js-book").forEach(function (el) {
+        el.setAttribute("href", calendarUrl);
+        el.setAttribute("target", "_blank");
+        el.setAttribute("rel", "noopener");
       });
     })();
   </script>

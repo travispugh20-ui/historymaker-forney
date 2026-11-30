@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Travis Pugh, Broker — New homes east of Dallas</title>
+  <meta name="description" content="Tour a move-in-ready new home in Forney with Travis Pugh, Broker, on your side. Expert guidance from your own broker.">
+  <link rel="icon" href="assets/tp_broker_logo.png" type="image/png">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <style>
+    :root {
+      --orange: #D9662B;
+      --orange-dark: #B8521F;
+      --cream: #F7F3EC;
+      --cream-deep: #EFE8DC;
+      --charcoal: #2B2B2B;
+      --ink: #2B2B2B;
+      --muted: #5A554E;
+      --line: #DDD4C6;
+      --white: #FFFCF7;
+      --radius: 6px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body { margin: 0; padding: 0; overflow-x: hidden; }
+    body { padding-bottom: 4.5rem; }
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "Source Sans 3", "Source Sans Pro", "Segoe UI", sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.55;
+      font-weight: 400;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--orange-dark); }
+    a:hover { color: var(--charcoal); }
+    header.site {
+      border-bottom: 3px solid var(--orange);
+      background: var(--cream);
+    }
+    header.site .inner {
+      width: min(1080px, calc(100% - 2.5rem));
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 1rem 0;
+    }
+    header.site img.logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+    }
+    header.site .id .name {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      line-height: 1.2;
+    }
+    header.site .id .lic { color: var(--muted); font-size: 0.85rem; }
+    .wrap { width: min(1080px, calc(100% - 2.5rem)); margin: 0 auto; }
+    .hero { padding: 2.4rem 0 1.6rem; }
+    .eyebrow {
+      color: var(--orange);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      margin: 0 0 0.7rem;
+    }
+    h1 {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(2rem, 5.4vw, 3.35rem);
+      line-height: 1.12;
+      margin: 0 0 1rem;
+      letter-spacing: -0.02em;
+    }
+    .fee-line {
+      font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+      font-weight: 600;
+      max-width: 34rem;
+      margin: 0 0 1.4rem;
+    }
+    .hero p.lead {
+      max-width: 36rem;
+      color: var(--muted);
+      margin: 0 0 1.5rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1rem;
+      align-items: center;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--orange);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.8rem 1.25rem;
+      border-radius: var(--radius);
+      border: 0;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 1rem;
+    }
+    .btn:hover { background: var(--orange-dark); color: #fff; }
+    .btn-secondary {
+      background: transparent;
+      color: var(--charcoal);
+      border: 2px solid var(--charcoal);
+    }
+    .btn-secondary:hover { background: var(--charcoal); color: var(--cream); }
+    .btn:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible {
+      outline: 3px solid var(--charcoal);
+      outline-offset: 2px;
+    }
+    .fine { font-size: 0.92rem; color: var(--muted); }
+    .home-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1fr;
+      margin: 0.5rem 0 2.5rem;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .photo-col, .panel, .lead-grid { min-width: 0; max-width: 100%; }
+    .photo-col { background: var(--cream-deep); }
+    .photo-main {
+      margin: 0;
+      background: #ddd6ca;
+      aspect-ratio: 16/10;
+      overflow: hidden;
+    }
+    .photo-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .photo-main img.contain { object-fit: contain; background: #fff; }
+    .gallery {
+      display: flex;
+      gap: 0.4rem;
+      padding: 0.55rem;
+      overflow-x: auto;
+    }
+    .gallery button {
+      flex: 0 0 auto;
+      width: 76px;
+      height: 56px;
+      padding: 0;
+      border: 2px solid transparent;
+      border-radius: 3px;
+      overflow: hidden;
+      cursor: pointer;
+      background: #fff;
+    }
+    .gallery button[aria-current="true"] { border-color: var(--orange); }
+    .gallery button img { width: 100%; height: 100%; object-fit: cover; }
+    .photo-cap {
+      margin: 0;
+      padding: 0 0.7rem 0.7rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .home-body { padding: 1.35rem 1.35rem 1.5rem; }
+    .home-body h2 {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.55rem;
+      margin: 0 0 0.25rem;
+      line-height: 1.2;
+    }
+    .status {
+      display: inline-block;
+      background: var(--orange);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.5rem;
+      margin-bottom: 0.6rem;
+    }
+    .price {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      margin: 0.3rem 0 0.15rem;
+    }
+    .was { color: var(--muted); font-size: 0.95rem; }
+    .was s { text-decoration-thickness: 1px; }
+    .specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.1rem;
+      margin: 0.9rem 0 1rem;
+      padding: 0;
+      list-style: none;
+      font-weight: 600;
+    }
+    .ask { margin: 0 0 0.9rem; font-weight: 600; }
+    .home-meta { font-size: 0.92rem; color: var(--muted); margin: 0 0 0.8rem; }
+    section.why, section.lead-flow { padding: 0 0 2.6rem; }
+    section h2 {
+      font-family: Fraunces, Georgia, serif;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      margin: 0 0 1rem;
+    }
+    .reasons { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.9rem; }
+    .reasons li {
+      background: var(--white);
+      border-left: 4px solid var(--orange);
+      padding: 0.9rem 1rem 0.95rem 1.1rem;
+    }
+    .reasons li strong { display: block; margin-bottom: 0.15rem; }
+    .lead-grid { display: grid; gap: 1.25rem; }
+    .panel {
+      background: var(--white);
+      border: 1px solid var(--line);
+      padding: 1.35rem 1.25rem 1.5rem;
+    }
+    .panel h3 {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.3rem;
+      margin: 0 0 0.6rem;
+    }
+    .hours { margin: 0.4rem 0 1rem; }
+    .hours dt { font-weight: 700; }
+    .hours dd { margin: 0 0 0.25rem; }
+    .todo {
+      background: #F3E3D4;
+      border: 1px dashed var(--orange);
+      color: var(--charcoal);
+      font-size: 0.88rem;
+      padding: 0.7rem 0.8rem;
+      margin: 0 0 1.1rem;
+    }
+    .chat-log {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0.85rem 0.9rem;
+      margin: 0 0 1rem;
+    }
+    .bubble {
+      background: #fff;
+      border-radius: 4px 12px 12px 12px;
+      padding: 0.65rem 0.8rem;
+      max-width: 36rem;
+    }
+    .bubble .who { font-size: 0.78rem; font-weight: 700; color: var(--orange); margin: 0 0 0.2rem; }
+    .bubble p { margin: 0; }
+    .grid { display: grid; gap: 0.85rem; }
+    label { display: block; font-weight: 600; font-size: 0.92rem; }
+    label span.req { color: var(--orange); }
+    input[type="text"], input[type="email"], input[type="tel"], select, textarea {
+      width: 100%;
+      margin-top: 0.3rem;
+      padding: 0.65rem 0.7rem;
+      border: 1px solid #C9C0B3;
+      border-radius: var(--radius);
+      background: #fff;
+      font: inherit;
+      color: var(--charcoal);
+    }
+    textarea { min-height: 6.5rem; resize: vertical; }
+    .pair { display: grid; gap: 0.85rem; }
+    .note { font-size: 0.88rem; color: var(--muted); margin: 0.85rem 0 0; }
+    .form-status { margin: 0.8rem 0 0; font-weight: 600; color: var(--orange-dark); }
+    .chat-fab {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 20;
+      box-shadow: 0 4px 16px rgba(43,43,43,0.2);
+    }
+    footer.site {
+      background: var(--charcoal);
+      color: var(--cream);
+      padding: 1.8rem 0 2rem;
+    }
+    footer.site a { color: #F3C7AD; }
+    footer.site a:hover { color: #fff; }
+    footer.site .brand {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.15rem;
+      margin: 0 0 0.35rem;
+    }
+    footer.site .addr { margin: 0.35rem 0 0.9rem; }
+    footer.site .eho {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin: 0.9rem 0 1.1rem;
+      font-weight: 600;
+    }
+    footer.site .eho img {
+      width: 36px;
+      height: 36px;
+      filter: invert(1) sepia(0.2) saturate(0) brightness(1.15);
+    }
+    .legal-links {
+      font-size: 14px;
+      line-height: 1.45;
+      margin: 1rem 0 0.4rem;
+    }
+    .legal-links a {
+      color: #F7F3EC;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .tiny { font-size: 0.82rem; color: #C9C0B3; margin: 0.8rem 0 0; }
+    @media (min-width: 800px) {
+      header.site .inner { padding: 1.1rem 0; }
+      .hero { padding: 3.2rem 0 2rem; }
+      .home-card { grid-template-columns: 1.15fr 0.95fr; }
+      .pair { grid-template-columns: 1fr 1fr; }
+      .reasons { grid-template-columns: 1fr 1fr; }
+      .lead-grid { grid-template-columns: 1fr 1.15fr; align-items: start; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site">
+    <div class="inner">
+      <img class="logo" src="assets/tp_broker_logo.png" width="56" height="56" alt="Travis Pugh, Broker monogram">
+      <div class="id">
+        <div class="name">Travis Pugh, Broker</div>
+        <div class="lic">TX Lic #463159-B</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">East DFW new homes</p>
+        <h1>The builder is represented. Shouldn’t you be?</h1>
+        <p class="fee-line">Expert guidance from your own broker. Builders and sellers cover broker fees.</p>
+        <p class="lead">The sales team in the model home works for the builder. Travis Pugh, Broker, works for you: comparing homes, walking through the builder’s contract, and asking about every incentive that actually applies.</p>
+        <div class="hero-actions">
+          <a class="btn" id="book-showing-hero" href="#book">Book a showing</a>
+          <a class="btn btn-secondary" href="#ask">Ask a question</a>
+        </div>
+        <p class="fine" style="margin-top:0.9rem">A conversation or a booked showing does not make you a client.</p>
+      </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="home-heading">
+      <article class="home-card">
+        <div class="photo-col">
+          <figure class="photo-main">
+            <img id="main-photo" src="assets/photos/web/1716_exterior.jpg" alt="Olive III elevation, a single-story light-brick home with a two-car garage">
+          </figure>
+          <div class="gallery" role="list">
+            <button type="button" aria-current="true" data-src="assets/photos/web/1716_exterior.jpg" data-fit="cover" data-alt="Olive III elevation, a single-story light-brick home with a two-car garage" data-cap="Olive III elevation. Photo provided by HistoryMaker Homes.">
+              <img src="assets/photos/web/1716_exterior_thumb.jpg" alt="">
+            </button>
+            <button type="button" data-src="assets/photos/web/1716_kitchen.jpg" data-fit="cover" data-alt="Olive III kitchen with an island and light gray cabinets" data-cap="Olive III kitchen. Builder plan photo; interiors were photographed in an example home.">
+              <img src="assets/photos/web/1716_kitchen.jpg" alt="">
+            </button>
+            <button type="button" data-src="assets/photos/web/1716_dining.jpg" data-fit="cover" data-alt="Olive III dining area" data-cap="Olive III dining area. Builder plan photo; interiors were photographed in an example home.">
+              <img src="assets/photos/web/1716_dining.jpg" alt="">
+            </button>
+            <button type="button" data-src="assets/photos/web/1716_family.jpg" data-fit="cover" data-alt="Olive III family room" data-cap="Olive III family room. Builder plan photo; interiors were photographed in an example home.">
+              <img src="assets/photos/web/1716_family.jpg" alt="">
+            </button>
+            <button type="button" data-src="assets/photos/web/1716_primary.jpg" data-fit="cover" data-alt="Olive III primary bedroom" data-cap="Olive III primary bedroom. Builder plan photo; interiors were photographed in an example home.">
+              <img src="assets/photos/web/1716_primary.jpg" alt="">
+            </button>
+            <button type="button" data-src="assets/photos/web/1716_floorplan.jpg" data-fit="contain" data-alt="Olive III floor plan" data-cap="Olive III floor plan for 1716 Gracehill Way. Provided by HistoryMaker Homes.">
+              <img src="assets/photos/web/1716_floorplan.jpg" alt="">
+            </button>
+          </div>
+          <p class="photo-cap" id="photo-cap">Olive III elevation. Photo provided by HistoryMaker Homes.</p>
+        </div>
+        <div class="home-body">
+          <div class="status">Ready now</div>
+          <h2 id="home-heading">1716 Gracehill Way, Forney</h2>
+          <p class="home-meta">Devonshire · Olive III · single-story</p>
+          <p class="price">$354,900</p>
+          <p class="was">Builder listed a prior price of <s>$378,291</s>. Price and availability as of Nov 30, 2026; subject to change.</p>
+          <ul class="specs">
+            <li>4 bedrooms</li>
+            <li>3 bathrooms</li>
+            <li>2,186 sq ft</li>
+            <li>2-car garage</li>
+          </ul>
+          <p class="ask">Ask about current incentives. Offers change often and apply to select homes.</p>
+          <p class="fine"><a href="https://www.historymaker.com/new-homes/dallas-fort-worth/forney/devonshire/1716-gracehill-way-86">View the builder’s listing</a> · Tour it with Travis Pugh, Broker, in your corner.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="why wrap" aria-labelledby="why-heading">
+      <h2 id="why-heading">Why bring your own broker</h2>
+      <ul class="reasons">
+        <li>
+          <strong>Someone is already on the builder’s side.</strong>
+          The model-home team represents the seller. Travis represents you.
+        </li>
+        <li>
+          <strong>A clear read on the contract.</strong>
+          He will walk through the builder’s paperwork with you before you sign, in plain language.
+        </li>
+        <li>
+          <strong>A wider view than one model home.</strong>
+          He can compare this house with other new and existing homes nearby, so you are not deciding in a vacuum.
+        </li>
+        <li>
+          <strong>Incentives, checked — not assumed.</strong>
+          He will ask which current offers actually apply to the home you want. Registering before the first visit helps protect that relationship.
+        </li>
+      </ul>
+    </section>
+
+    <section class="lead-flow wrap" aria-labelledby="lead-heading">
+      <h2 id="lead-heading">See the home, or ask a question</h2>
+      <div class="lead-grid">
+        <div class="panel" id="book">
+          <h3>Book a showing</h3>
+          <p>Tour 1716 Gracehill Way with Travis Pugh, Broker, during HistoryMaker’s Devonshire model-home hours.</p>
+          <dl class="hours">
+            <dt>Showing hours (Central Time)</dt>
+            <dd>Monday–Saturday, 10:00 a.m.–6:00 p.m.</dd>
+            <dd>Sunday, 12:00 p.m.–6:00 p.m.</dd>
+          </dl>
+          <p class="fine">Model home: 1712 Coachman Drive, Forney, TX 75126. Hours are as published by HistoryMaker on Nov 30, 2026, and can change.</p>
+          <!-- TODO: Replace BOOKING_URL_PLACEHOLDER with the Google Calendar appointment-schedule link once Travis creates it. See GOOGLE_CALENDAR_SETUP.md. -->
+          <p style="margin-top:1rem">
+            <a class="btn" id="book-showing" href="#ask">Request a showing time</a>
+          </p>
+          <p class="note" id="booking-note">The live appointment calendar will be linked here as soon as it is set up. Until then, send a message with a time that works for you.</p>
+        </div>
+
+        <div class="panel" id="ask">
+          <h3>Ask a question</h3>
+          <div class="chat-log" aria-live="polite">
+            <div class="bubble">
+              <div class="who">Travis Pugh, Broker</div>
+              <p>Hi — ask about this home, your timing, or a showing. I will follow up, and I will explain how I am paid before you sign anything.</p>
+            </div>
+          </div>
+          <!--
+            TODO: Replace this form with a Brevo hosted-form embed pointed at list
+            "HistoryMaker Test Leads" (id 3). Do not put an API key on this page.
+            See BREVO_LEAD_FLOW.md. Until the embed is added, submissions stay on this page.
+          -->
+          <form class="lead" id="ask-form" action="#" method="post">
+            <p class="todo"><strong>Form not connected yet.</strong> Messages stay on this page until the free Brevo form is embedded.</p>
+            <div class="grid">
+              <label>Full name <span class="req" aria-hidden="true">*</span>
+                <input type="text" name="name" autocomplete="name" required>
+              </label>
+              <div class="pair">
+                <label>Email <span class="req" aria-hidden="true">*</span>
+                  <input type="email" name="email" autocomplete="email" required>
+                </label>
+                <label>Phone <span class="req" aria-hidden="true">*</span>
+                  <input type="tel" name="phone" autocomplete="tel" required>
+                </label>
+              </div>
+              <label>Your question or preferred showing time <span class="req" aria-hidden="true">*</span>
+                <textarea name="message" required placeholder="Ask a question, or suggest a day and time to tour 1716 Gracehill Way."></textarea>
+              </label>
+              <input type="hidden" name="property" value="1716 Gracehill Way, Forney">
+              <input type="hidden" name="source" value="Ask a question">
+              <button class="btn" type="submit">Send message</button>
+            </div>
+            <p class="note">Used only to follow up on this inquiry. Your information is not sold. Sending a message does not create a client relationship. If you share a phone number and later choose to text, standard message rates may apply; reply STOP to opt out.</p>
+            <p class="form-status" id="form-status" hidden></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <a class="btn chat-fab" href="#ask">Chat</a>
+
+  <footer class="site">
+    <div class="wrap">
+      <p class="brand">Travis Pugh, Broker | TX Lic #463159-B</p>
+      <p><a href="tel:+12143018071">(214) 301-8071</a> · <a href="mailto:travispugh20@gmail.com">travispugh20@gmail.com</a></p>
+      <p class="addr">209 S Shady Shores Dr, #300 PMB 106, Lake Dallas, TX 75065</p>
+      <p class="eho">
+        <img src="assets/eho.svg" width="36" height="36" alt="">
+        Equal Housing Opportunity
+      </p>
+      <p class="legal-links">
+        <a href="IABS_Travis_Pugh.pdf">Texas Real Estate Commission Information About Brokerage Services</a><br>
+        <a href="https://www.trec.texas.gov/forms/consumer-protection-notice">Texas Real Estate Commission Consumer Protection Notice</a>
+      </p>
+      <p class="tiny">Prices and availability change. No interest rate, monthly payment, or down payment is advertised here. Housing is available without regard to race, color, religion, sex, disability, familial status, or national origin. Listing photos provided by HistoryMaker Homes.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var main = document.getElementById("main-photo");
+      var cap = document.getElementById("photo-cap");
+      var buttons = document.querySelectorAll(".gallery button");
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          main.src = btn.getAttribute("data-src");
+          main.alt = btn.getAttribute("data-alt") || "";
+          main.classList.toggle("contain", btn.getAttribute("data-fit") === "contain");
+          cap.textContent = btn.getAttribute("data-cap") || "";
+          buttons.forEach(function (b) { b.removeAttribute("aria-current"); });
+          btn.setAttribute("aria-current", "true");
+        });
+      });
+
+      // When a real Google Calendar appointment URL is set below, the Book buttons use it.
+      var calendarUrl = ""; // e.g. "https://calendar.google.com/calendar/appointments/schedules/..."
+      if (calendarUrl) {
+        ["book-showing", "book-showing-hero"].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) {
+            el.setAttribute("href", calendarUrl);
+            el.setAttribute("target", "_blank");
+            el.setAttribute("rel", "noopener");
+          }
+        });
+        var note = document.getElementById("booking-note");
+        if (note) note.hidden = true;
+        var bookBtn = document.getElementById("book-showing");
+        if (bookBtn) bookBtn.textContent = "Book a showing";
+      }
+
+      document.getElementById("ask-form").addEventListener("submit", function (event) {
+        event.preventDefault();
+        var status = document.getElementById("form-status");
+        status.hidden = false;
+        status.textContent = "This form is not connected yet. No information was sent.";
+      });
+    })();
+  </script>
+</body>
+</html>

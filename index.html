@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Travis Pugh, Broker — New homes east of Dallas</title>
+  <title>New Homes in Forney, TX | Tour with Travis Pugh, Broker</title>
   <meta name="description" content="Tour a move-in-ready new home in Forney with Travis Pugh, Broker, on your side. Expert guidance from your own broker.">
   <link rel="icon" href="assets/tp_broker_logo.png" type="image/png">
   <link rel="stylesheet" href="assets/fonts.css">
@@ -496,6 +496,47 @@
     .chat-fab:hover { background: var(--orange-dark); color: #fff; }
     .chat-fab svg { width: 20px; height: 20px; fill: currentColor; }
     @media (max-width: 600px) { .btn-tour { flex: 1 1 100%; } .chat-fab { right: 12px; bottom: 12px; padding: 0.6rem 0.9rem; } }
+    /* ---- Dec 1, 2026 tour-page refresh ---- */
+    .btn { font-size: 1.1875rem; }
+    .hero-actions .btn { padding: 0.85rem 1.35rem; }
+    .chat-link { font-weight: 700; color: var(--charcoal); }
+    .chat-link small { font-weight: 600; color: var(--muted); }
+    .ask-link { font-size: 0.95rem; margin: 0.75rem 0 0; }
+    .agent { display: flex; align-items: center; gap: 0.85rem; margin: 1.25rem 0 0; }
+    .agent img.headshot { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 3px solid var(--orange); flex: 0 0 auto; }
+    .agent .agent-name { font-weight: 700; line-height: 1.3; }
+    .agent .agent-contact { color: var(--muted); font-size: 0.95rem; }
+    .agent .agent-contact a { font-weight: 700; color: var(--charcoal); }
+    .hero-card { background: var(--white); border: 1px solid var(--line); border-top: 6px solid var(--orange); border-radius: var(--radius); padding: 1.4rem 1.4rem 1.2rem; min-width: 0; }
+    .hero-card .howto-title { font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 1.35rem; margin: 0 0 0.9rem; }
+    .howto { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; gap: 0.85rem; }
+    .howto li { counter-increment: step; position: relative; padding-left: 2.6rem; line-height: 1.4; }
+    .howto li::before { content: counter(step); position: absolute; left: 0; top: -0.1rem; width: 1.85rem; height: 1.85rem; border-radius: 50%; background: var(--orange); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 0.95rem; }
+    .hero-card .tip { margin: 1.1rem 0 0; padding: 0.75rem 0.85rem; background: var(--cream); border-left: 4px solid var(--charcoal); font-size: 0.95rem; }
+    .picker fieldset { border: 0; margin: 0 0 1rem; padding: 0; min-width: 0; }
+    .picker legend { font-weight: 700; font-size: 0.95rem; margin: 0 0 0.45rem; padding: 0; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .chip { font: inherit; font-size: 0.95rem; font-weight: 600; border: 2px solid var(--line); background: #fff; color: var(--charcoal); border-radius: 999px; padding: 0.45rem 0.85rem; cursor: pointer; line-height: 1.2; }
+    .chip small { display: block; font-size: 0.75rem; font-weight: 600; color: var(--muted); }
+    .chip[aria-pressed="true"] { border-color: var(--orange); background: var(--orange); color: #fff; }
+    .chip[aria-pressed="true"] small { color: #fff; }
+    .chip:disabled { opacity: 0.4; cursor: not-allowed; }
+    .pick-summary { font-weight: 600; margin: 0.2rem 0 0; }
+    .sms-consent { display: flex; gap: 0.6rem; align-items: flex-start; font-weight: 400; font-size: 0.95rem; margin: 0.2rem 0 0.4rem; color: var(--charcoal); }
+    .sms-consent input { width: 1.2rem; height: 1.2rem; margin: 0.15rem 0 0; flex: 0 0 auto; accent-color: #D9662B; }
+    #ask .sib-sms-select__title { display: none !important; }
+    #ask .sib-sms-select__calling-code { max-width: 4.2rem; text-align: center; }
+    .sticky-bar { display: none; }
+    @media (max-width: 700px) {
+      body { padding-bottom: 5.25rem; }
+      .chat-fab { display: none !important; }
+      .sticky-bar { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 0.5rem; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding: 0.6rem 0.75rem calc(0.6rem + env(safe-area-inset-bottom)); background: var(--cream); border-top: 3px solid var(--orange); box-shadow: 0 -4px 14px rgba(43,43,43,0.12); }
+      .sticky-bar a { display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: var(--radius); font-weight: 700; font-size: 1.1875rem; text-decoration: none; }
+      .sticky-bar .sb-book { background: var(--orange); color: #fff; }
+      .sticky-bar .sb-alt { background: transparent; color: var(--charcoal); border: 2px solid var(--charcoal); }
+      .hero-actions .btn { flex: 1 1 100%; text-align: center; }
+    }
+    @media (min-width: 800px) { .hero-card { order: 2; } }
   </style>
 </head>
 <body>
@@ -512,22 +553,37 @@
   <main>
     <section class="hero">
       <div class="wrap hero-grid">
-        <figure class="hero-photo">
-          <img src="assets/photos/stock/example_hero_two_story_brick.jpg" width="1500" height="658" alt="Example photo: a two-story red-brick suburban home with a two-car garage, white trim, and a landscaped front lawn" fetchpriority="high">
-          <figcaption>Example photos; actual home may differ.</figcaption>
-        </figure>
         <div class="hero-copy">
-        <p class="eyebrow">East DFW new homes</p>
+        <p class="eyebrow">Forney · Devonshire · 2 homes ready now</p>
         <h1>The builder is represented. Shouldn’t you be?</h1>
         <p class="fee-line">Expert guidance from your own broker. Builders and sellers cover broker fees.</p>
         <p class="paid-by">I’m paid by the builder, not you.</p>
         <p class="lead">The sales team in the model home works for the builder. Travis Pugh, Broker, works for you: comparing homes, walking through the builder’s contract, and asking about every incentive that actually applies.</p>
         <div class="hero-actions">
-          <a class="btn" id="chat-hero" href="chat/?utm_source=landing&amp;utm_medium=web&amp;utm_campaign=historymaker-forney&amp;utm_content=hero">Chat with Sadie and book a tour</a>
-          <a class="btn btn-secondary" href="#ask">Ask a question</a>
+          <a class="btn" id="book-hero" href="#book">Book a tour</a>
+          <a class="btn btn-secondary" href="sms:+12143018071">Text Travis</a>
+          <a class="chat-link" id="chat-hero" href="chat/?utm_source=landing&amp;utm_medium=web&amp;utm_campaign=historymaker-forney&amp;utm_content=hero">Chat with Sadie <small>(AI assistant)</small></a>
+        </div>
+        <p class="ask-link">Just have a question? <a href="#ask">Ask Travis</a>.</p>
+        <div class="agent">
+          <img class="headshot" src="assets/travis_headshot_240.jpg" width="72" height="72" alt="Travis Pugh">
+          <div>
+            <div class="agent-name">Travis Pugh, Broker | TX Lic #463159-B</div>
+            <div class="agent-contact">Call or text <a href="tel:+12143018071">(214) 301-8071</a></div>
+          </div>
         </div>
         <p class="fine" style="margin-top:0.9rem">A conversation or a booked showing does not make you a client.</p>
         </div>
+        <aside class="hero-card" aria-labelledby="howto-title">
+          <p class="howto-title" id="howto-title">How it works</p>
+          <ol class="howto">
+            <li><strong>Pick a home and a time.</strong> Choose a day and a morning, afternoon, or evening slot below.</li>
+            <li><strong>Travis registers you with the builder</strong> before your visit.</li>
+            <li><strong>Tour with Travis, or on your own.</strong> Your call.</li>
+            <li><strong>Travis reviews the builder’s contract</strong> with you before you sign.</li>
+          </ol>
+          <p class="tip">Tip: if the builder’s sign-in sheet or website asks whether you have an agent, write “Travis Pugh, Broker.”</p>
+        </aside>
       </div>
     </section>
 
@@ -598,7 +654,7 @@
           </ul>
           <p class="promo">The builder’s published offer, as of Nov 30, 2026, includes up to $50,000 in flex cash plus a move-in package valued at $3,800. Offers change often, apply to select homes, and may have conditions — including use of a builder-affiliated lender or title company. Not everyone qualifies. Ask about current incentives on this home.</p>
           <p class="plan-copy">This single-story Olive III has 4 bedrooms, 3 bathrooms, and about 2,186 square feet. The kitchen, dining, and living areas open to one another. The primary bedroom has a private bathroom and a large walk-in closet. A flexible room can be used as a study or office. The builder lists a third-car garage as a plan option; this address is shown with a 2-car garage.</p>
-          <div class="home-cta"><span class="tour-choice"><a class="btn btn-tour" href="chat/?home=hm-gracehill&amp;tour=with&amp;utm_source=landing&amp;utm_medium=web&amp;utm_campaign=historymaker-forney&amp;utm_content=gracehill-top-with">Tour with Travis</a><a class="btn btn-tour btn-tour-own" href="chat/?home=hm-gracehill&amp;tour=own&amp;utm_source=landing&amp;utm_medium=web&amp;utm_campaign=historymaker-forney&amp;utm_content=gracehill-top-own">Tour on your own, with Travis’s expert advice</a></span><span class="tour-note"><strong>With Travis:</strong> Travis goes with you. <strong>On your own:</strong> you tour alone, you’re still registered as Travis’s buyer, and Travis will call you to go over the process and answer your questions.</span></div>
+          <div class="home-cta"><span class="tour-choice"><a class="btn btn-tour js-book" href="#book" data-home="gracehill" data-tour="with">Tour with Travis</a><a class="btn btn-tour btn-tour-own js-book" href="#book" data-home="gracehill" data-tour="own">Tour on my own</a></span><span class="tour-note"><strong>With Travis:</strong> Travis goes with you. <strong>On your own:</strong> you tour alone, you’re still registered as Travis’s buyer, and Travis will call you to go over the process and answer your questions.</span></div>
         </div>
         <div class="home-extras">
           <div>
@@ -648,7 +704,7 @@
             </dl>
             <p class="fine">Hours as published by HistoryMaker on Nov 30, 2026, and can change. Register with Travis before your first visit so the builder recognizes him as your broker.</p>
           </div>
-          <div class="home-cta span-2"><span class="tour-choice"><a class="btn btn-tour" href="chat/?home=hm-gracehill&amp;tour=with&amp;utm_source=landing&amp;utm_medium=web&amp;utm_campaign=historymaker-forney&amp;utm_content=gracehill-bottom-with">Tour with Travis</a><a class="btn btn-tour btn-tour-own" href="chat/?home=hm-gracehill&amp;tour=own&amp;utm_source=landing&amp;utm_medium=web&amp;utm_campaign=historymaker-forney&amp;utm_content=gracehill-bottom-own">Tour on your own, with Travis’s expert advice</a></span><span class="tour-note"><strong>With Travis:</strong> Travis goes with you. <strong>On your own:</strong> you tour alone, you’re still registered as Travis’s buyer, and Travis will call you to go over the process and answer your questions.</span></div>
+          <div class="home-cta span-2"><span class="tour-choice"><a class="btn btn-tour js-book" href="#book" data-home="gracehill" data-tour="with">Tour with Travis</a><a class="btn btn-tour btn-tour-own js-book" href="#book" data-home="gracehill" data-tour="own">Tour on my own</a></span><span class="tour-note"><strong>With Travis:</strong> Travis goes with you. <strong>On your own:</strong> you tour alone, you’re still registered as Travis’s buyer, and Travis will call you to go over the process and answer your questions.</span></div>
         </div>
       </article>
 
@@ -709,7 +765,7 @@
           </ul>
           <p class="promo">The same builder offer published as of Nov 30, 2026 — up to $50,000 in flex cash plus a move-in package valued at $3,800 — may apply to select homes. Offers change and can have conditions. Not everyone qualifies. Ask about current incentives on this home.</p>
           <p class="plan-copy">This two-story Sequoia II has 4 bedrooms, 3 bathrooms, and about 2,313 square feet. The living and dining areas open into the kitchen. The primary bedroom and a second bedroom are on the first floor. Upstairs there is a game room. The plan includes a covered patio, with an option to extend it, and an optional fireplace in the living room. This address is shown with a 2-car garage.</p>
-          <div class="home-cta"><span class="tour-choice"><a class="btn btn-tour" href="chat/?home=hm-cider-mill&amp;tour=with&amp;utm_source=landing&amp;utm_medium=web&amp;utm_campaign=historymaker-forney&amp;utm_content=cider-top-with">Tour with Travis</a><a class="btn btn-tour btn-tour-own" href="chat/?home=hm-cider-mill&amp;tour=own&amp;utm_source=landing&amp;utm_medium=web&amp;utm_campaign=historymaker-forney&amp;utm_content=cider-top-own">Tour on your own, with Travis’s expert advice</a></span><span class="tour-note"><strong>With Travis:</strong> Travis goes with you. <strong>On your own:</strong> you tour alone, you’re still registered as Travis’s buyer, and Travis will call you to go over the process and answer your questions.</span></div>
+          <div class="home-cta"><span class="tour-choice"><a class="btn btn-tour js-book" href="#book" data-home="cider-mill" data-tour="with">Tour with Travis</a><a class="btn btn-tour btn-tour-own js-book" href="#book" data-home="cider-mill" data-tour="own">Tour on my own</a></span><span class="tour-note"><strong>With Travis:</strong> Travis goes with you. <strong>On your own:</strong> you tour alone, you’re still registered as Travis’s buyer, and Travis will call you to go over the process and answer your questions.</span></div>
         </div>
         <div class="home-extras">
           <div>
@@ -748,7 +804,7 @@
             <h3>Model home and hours</h3>
             <p>1712 Coachman Drive, Forney, TX 75126. Monday–Saturday, 10:00 a.m.–6:00 p.m.; Sunday, 12:00 p.m.–6:00 p.m. Central Time, as published by HistoryMaker on Nov 30, 2026, and can change.</p>
           </div>
-          <div class="home-cta span-2"><span class="tour-choice"><a class="btn btn-tour" href="chat/?home=hm-cider-mill&amp;tour=with&amp;utm_source=landing&amp;utm_medium=web&amp;utm_campaign=historymaker-forney&amp;utm_content=cider-bottom-with">Tour with Travis</a><a class="btn btn-tour btn-tour-own" href="chat/?home=hm-cider-mill&amp;tour=own&amp;utm_source=landing&amp;utm_medium=web&amp;utm_campaign=historymaker-forney&amp;utm_content=cider-bottom-own">Tour on your own, with Travis’s expert advice</a></span><span class="tour-note"><strong>With Travis:</strong> Travis goes with you. <strong>On your own:</strong> you tour alone, you’re still registered as Travis’s buyer, and Travis will call you to go over the process and answer your questions.</span></div>
+          <div class="home-cta span-2"><span class="tour-choice"><a class="btn btn-tour js-book" href="#book" data-home="cider-mill" data-tour="with">Tour with Travis</a><a class="btn btn-tour btn-tour-own js-book" href="#book" data-home="cider-mill" data-tour="own">Tour on my own</a></span><span class="tour-note"><strong>With Travis:</strong> Travis goes with you. <strong>On your own:</strong> you tour alone, you’re still registered as Travis’s buyer, and Travis will call you to go over the process and answer your questions.</span></div>
         </div>
       </article>
       <p class="standin-note" id="est-note">Estimated figures shown for illustration; confirm with Travis before you buy. Figures marked <span class="est">(est.)</span> were not confirmed by the builder’s sales team and can differ by lot.</p>
@@ -799,23 +855,51 @@
     </section>
 
     <section class="lead-flow wrap" aria-labelledby="lead-heading">
-      <h2 id="lead-heading">See the home, or ask a question</h2>
+      <h2 id="lead-heading">Book a tour, or ask a question</h2>
       <div class="lead-grid">
         <div class="panel" id="book">
-          <h3>Book a showing</h3>
-          <p>Tour 1716 Gracehill Way with Travis Pugh, Broker, during HistoryMaker’s Devonshire model-home hours.</p>
+          <h3>Book a tour</h3>
+          <div class="picker" id="picker">
+            <fieldset>
+              <legend>Which home?</legend>
+              <div class="chips" data-group="home">
+                <button type="button" class="chip" data-value="gracehill" aria-pressed="true">1716 Gracehill Way</button>
+                <button type="button" class="chip" data-value="cider-mill" aria-pressed="false">1206 Cider Mill Lane</button>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Pick a day</legend>
+              <div class="chips" data-group="day" id="day-chips"></div>
+            </fieldset>
+            <fieldset>
+              <legend>Pick a time</legend>
+              <div class="chips" data-group="time">
+                <button type="button" class="chip" data-value="Morning" aria-pressed="false">Morning<small>10–12</small></button>
+                <button type="button" class="chip" data-value="Afternoon" aria-pressed="false">Afternoon<small>12–3</small></button>
+                <button type="button" class="chip" data-value="Evening" aria-pressed="false">Evening<small>3–6</small></button>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>How do you want to tour?</legend>
+              <div class="chips" data-group="tour">
+                <button type="button" class="chip" data-value="with" aria-pressed="true">Tour with Travis</button>
+                <button type="button" class="chip" data-value="own" aria-pressed="false">Tour on my own</button>
+              </div>
+            </fieldset>
+            <p class="pick-summary" id="pick-summary" aria-live="polite"></p>
+            <p class="fine">Then add your name and number in the form. Travis will contact you to confirm the time. Nothing is booked until he does.</p>
+          </div>
           <dl class="hours">
             <dt>Showing hours (Central Time)</dt>
             <dd>Monday–Saturday, 10:00 a.m.–6:00 p.m.</dd>
             <dd>Sunday, 12:00 p.m.–6:00 p.m.</dd>
           </dl>
           <p class="fine">Model home: 1712 Coachman Drive, Forney, TX 75126. Hours are as published by HistoryMaker on Nov 30, 2026, and can change.</p>
-          <div class="home-cta" id="book-showing"><span class="tour-choice"><a class="btn btn-tour" href="chat/?home=hm-gracehill&amp;tour=with&amp;utm_source=landing&amp;utm_medium=web&amp;utm_campaign=historymaker-forney&amp;utm_content=book-panel-with">Tour with Travis</a><a class="btn btn-tour btn-tour-own" href="chat/?home=hm-gracehill&amp;tour=own&amp;utm_source=landing&amp;utm_medium=web&amp;utm_campaign=historymaker-forney&amp;utm_content=book-panel-own">Tour on your own, with Travis’s expert advice</a></span><span class="tour-note"><strong>With Travis:</strong> Travis goes with you. <strong>On your own:</strong> you tour alone, you’re still registered as Travis’s buyer, and Travis will call you to go over the process and answer your questions.</span></div>
-          <p class="fine">Interested in 1206 Cider Mill Lane instead? <a href="chat/?home=hm-cider-mill&amp;utm_source=landing&amp;utm_medium=web&amp;utm_campaign=historymaker-forney&amp;utm_content=book-panel-cider">Book a tour of that home</a>.</p>
+          <p class="fine">Prefer to chat? <a href="chat/?utm_source=landing&amp;utm_medium=web&amp;utm_campaign=historymaker-forney&amp;utm_content=book-panel-chat">Chat with Sadie (AI assistant)</a>. She can answer questions and request a tour time.</p>
         </div>
 
         <div class="panel" id="ask">
-          <h3>Ask a question</h3>
+          <h3>Your details</h3>
           <div class="chat-log" aria-live="polite">
             <div class="bubble">
               <div class="who">Travis Pugh, Broker</div>
@@ -869,7 +953,7 @@
 
 
           <div class="sib-form-block" style="font-family:Helvetica, sans-serif; font-size:32px; font-weight:700; text-align:left; color:#3C4858; background-color:transparent; text-align:left">
-            <p>Ask a question about 1716 Gracehill Way, Forney</p>
+            <p>Request your tour time, or ask a question</p>
           </div>
 
 
@@ -883,9 +967,91 @@
 
           <div class="sib-form-block" style="font-family:Helvetica, sans-serif; font-size:16px; text-align:left; color:#3C4858; background-color:transparent; text-align:left">
             <div class="sib-text-form-block">
-              <p>Tell Travis what you would like to know and he will reach out shortly.</p>
+              <p>Travis will contact you to confirm. Nothing is booked until he does.</p>
             </div>
           </div>
+
+
+
+        </div>
+
+
+
+        <div style="padding: 8px 0;">
+
+
+
+          <div class="sib-input sib-form-block">
+            <div class="form__entry entry_block">
+              <div class="form__label-row ">
+
+
+                <label class="entry__label" style="font-weight: 700; text-align: left; font-family:Helvetica, sans-serif; font-size:16px; font-weight:700; text-align:left; color:#3c4858;" for="FIRSTNAME">First name</label>
+
+
+
+
+                <div class="entry__field">
+
+                  <input class="input " maxlength="200" type="text" id="FIRSTNAME" name="FIRSTNAME" autocomplete="off" placeholder="First name" />
+
+                </div>
+
+              </div>
+
+              <label class="entry__error entry__error--primary" style="font-family:Helvetica, sans-serif; font-size:16px; text-align:left; color:#661d1d; background-color:#ffeded; border-color:#ff4949; border-radius:3px;">
+              </label>
+
+
+
+              <label class="entry__specification" style="font-family:Helvetica, sans-serif; font-size:12px; text-align:left; color:#8390A4; text-align: left ">
+                Customize this optional help text before publishing your form.
+              </label>
+
+            </div>
+          </div>
+
+
+
+
+        </div>
+
+
+
+        <div style="padding: 8px 0;">
+
+
+
+          <div class="sib-input sib-form-block">
+            <div class="form__entry entry_block">
+              <div class="form__label-row ">
+
+
+                <label class="entry__label" style="font-weight: 700; text-align: left; font-family:Helvetica, sans-serif; font-size:16px; font-weight:700; text-align:left; color:#3c4858;" for="LASTNAME">Last name</label>
+
+
+
+
+                <div class="entry__field">
+
+                  <input class="input " maxlength="200" type="text" id="LASTNAME" name="LASTNAME" autocomplete="off" placeholder="Last name" />
+
+                </div>
+
+              </div>
+
+              <label class="entry__error entry__error--primary" style="font-family:Helvetica, sans-serif; font-size:16px; text-align:left; color:#661d1d; background-color:#ffeded; border-color:#ff4949; border-radius:3px;">
+              </label>
+
+
+
+              <label class="entry__specification" style="font-family:Helvetica, sans-serif; font-size:12px; text-align:left; color:#8390A4; text-align: left ">
+                Customize this optional help text before publishing your form.
+              </label>
+
+            </div>
+          </div>
+
 
 
 
@@ -902,7 +1068,7 @@
               <div class="form__label-row ">
 
 
-                <label class="entry__label" style="font-weight: 700; text-align: left; font-family:Helvetica, sans-serif; font-size:16px; font-weight:700; text-align:left; color:#3c4858;" for="SMS" data-required="*">Phone</label>
+                <label class="entry__label" style="font-weight: 700; text-align: left; font-family:Helvetica, sans-serif; font-size:16px; font-weight:700; text-align:left; color:#3c4858;" for="SMS" data-required="*">Mobile phone</label>
 
 
 
@@ -1978,14 +2144,14 @@
               <div class="form__label-row ">
 
 
-                <label class="entry__label" style="font-weight: 700; text-align: left; font-family:Helvetica, sans-serif; font-size:16px; font-weight:700; text-align:left; color:#3c4858;" for="LASTNAME">Last name</label>
+                <label class="entry__label" style="font-weight: 700; text-align: left; font-family:Helvetica, sans-serif; font-size:16px; font-weight:700; text-align:left; color:#3c4858;" for="EMAIL" data-required="*">Email</label>
 
 
 
 
                 <div class="entry__field">
 
-                  <input class="input " maxlength="200" type="text" id="LASTNAME" name="LASTNAME" autocomplete="off" placeholder="Last name" />
+                  <input class="input " type="text" id="EMAIL" name="EMAIL" autocomplete="off" value="" placeholder="you@email.com" data-required="true" required />
 
                 </div>
 
@@ -1997,7 +2163,7 @@
 
 
               <label class="entry__specification" style="font-family:Helvetica, sans-serif; font-size:12px; text-align:left; color:#8390A4; text-align: left ">
-                Customize this optional help text before publishing your form.
+                Provide your email address to subscribe. For e.g abc@xyz.com
               </label>
 
             </div>
@@ -2010,48 +2176,7 @@
 
 
 
-        <div style="padding: 8px 0;">
-
-
-
-          <div class="sib-input sib-form-block">
-            <div class="form__entry entry_block">
-              <div class="form__label-row ">
-
-
-                <label class="entry__label" style="font-weight: 700; text-align: left; font-family:Helvetica, sans-serif; font-size:16px; font-weight:700; text-align:left; color:#3c4858;" for="FIRSTNAME">First name</label>
-
-
-
-
-                <div class="entry__field">
-
-                  <input class="input " maxlength="200" type="text" id="FIRSTNAME" name="FIRSTNAME" autocomplete="off" placeholder="First name" />
-
-                </div>
-
-              </div>
-
-              <label class="entry__error entry__error--primary" style="font-family:Helvetica, sans-serif; font-size:16px; text-align:left; color:#661d1d; background-color:#ffeded; border-color:#ff4949; border-radius:3px;">
-              </label>
-
-
-
-              <label class="entry__specification" style="font-family:Helvetica, sans-serif; font-size:12px; text-align:left; color:#8390A4; text-align: left ">
-                Customize this optional help text before publishing your form.
-              </label>
-
-            </div>
-          </div>
-
-
-
-
-        </div>
-
-
-
-        <div style="padding: 8px 0;">
+        <div style="padding: 8px 0;" hidden>
 
 
 
@@ -2101,14 +2226,14 @@
               <div class="form__label-row ">
 
 
-                <label class="entry__label" style="font-weight: 700; text-align: left; font-family:Helvetica, sans-serif; font-size:16px; font-weight:700; text-align:left; color:#3c4858;" for="MESSAGE">Your question or preferred showing time</label>
+                <label class="entry__label" style="font-weight: 700; text-align: left; font-family:Helvetica, sans-serif; font-size:16px; font-weight:700; text-align:left; color:#3c4858;" for="MESSAGE">Questions (optional)</label>
 
 
 
 
                 <div class="entry__field">
 
-                  <textarea rows="2" class="input " maxlength="500" id="MESSAGE" name="MESSAGE" autocomplete="off" placeholder="Ask a question, or suggest a day and time to tour."></textarea>
+                  <textarea rows="2" class="input " maxlength="500" id="MESSAGE" name="MESSAGE" autocomplete="off" placeholder="Anything you want Travis to know?"></textarea>
 
                 </div>
 
@@ -2134,46 +2259,8 @@
 
 
         <div style="padding: 8px 0;">
-
-
-
-          <div class="sib-input sib-form-block">
-            <div class="form__entry entry_block">
-              <div class="form__label-row ">
-
-
-                <label class="entry__label" style="font-weight: 700; text-align: left; font-family:Helvetica, sans-serif; font-size:16px; font-weight:700; text-align:left; color:#3c4858;" for="EMAIL" data-required="*">Email</label>
-
-
-
-
-                <div class="entry__field">
-
-                  <input class="input " type="text" id="EMAIL" name="EMAIL" autocomplete="off" value="" placeholder="EMAIL" data-required="true" required />
-
-                </div>
-
-              </div>
-
-              <label class="entry__error entry__error--primary" style="font-family:Helvetica, sans-serif; font-size:16px; text-align:left; color:#661d1d; background-color:#ffeded; border-color:#ff4949; border-radius:3px;">
-              </label>
-
-
-
-              <label class="entry__specification" style="font-family:Helvetica, sans-serif; font-size:12px; text-align:left; color:#8390A4; text-align: left ">
-                Provide your email address to subscribe. For e.g abc@xyz.com
-              </label>
-
-            </div>
-          </div>
-
-
-
-
+          <label class="sms-consent" for="sms-ok"><input type="checkbox" id="sms-ok"> <span>Yes, text me about my tour. Msg &amp; data rates may apply. Reply STOP to opt out.</span></label>
         </div>
-
-
-
         <div style="padding: 8px 0;">
 
 
@@ -2182,7 +2269,7 @@
               <svg class="icon clickable__icon progress-indicator__icon sib-hide-loader-icon" viewBox="0 0 512 512">
                 <path d="M460.116 373.846l-20.823-12.022c-5.541-3.199-7.54-10.159-4.663-15.874 30.137-59.886 28.343-131.652-5.386-189.946-33.641-58.394-94.896-95.833-161.827-99.676C261.028 55.961 256 50.751 256 44.352V20.309c0-6.904 5.808-12.337 12.703-11.982 83.556 4.306 160.163 50.864 202.11 123.677 42.063 72.696 44.079 162.316 6.031 236.832-3.14 6.148-10.75 8.461-16.728 5.01z" />
               </svg>
-              Send message
+              <span id="submit-label">Send my question</span>
             </button>
 
 
@@ -2215,7 +2302,6 @@
     </section>
   </main>
 
-  <a class="btn chat-fab" href="#ask">Chat</a>
 
   <footer class="site">
     <div class="wrap">
@@ -2254,6 +2340,83 @@
         });
       });
 
+    })();
+  </script>
+  <script>
+    (function () {
+      var HOMES = { "gracehill": "1716 Gracehill Way", "cider-mill": "1206 Cider Mill Lane" };
+      var state = { home: "gracehill", day: "", dayIsSun: false, time: "", tour: "with" };
+      var picker = document.getElementById("picker");
+      if (!picker) return;
+      var dayWrap = document.getElementById("day-chips");
+      var tz = "America/Chicago";
+      function part(d, o) { return new Intl.DateTimeFormat("en-US", Object.assign({ timeZone: tz }, o)).format(d); }
+      var now = new Date();
+      for (var i = 0; i < 8; i++) {
+        var d = new Date(now.getTime() + i * 86400000);
+        var wd = part(d, { weekday: "short" });
+        var md = part(d, { month: "short", day: "numeric" });
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "chip";
+        b.setAttribute("data-value", wd + ", " + md);
+        b.setAttribute("data-sun", wd === "Sun" ? "1" : "0");
+        b.setAttribute("aria-pressed", "false");
+        b.innerHTML = (i === 0 ? "Today" : (i === 1 ? "Tomorrow" : wd)) + "<small>" + md + "</small>";
+        dayWrap.appendChild(b);
+      }
+      function setField(name, val) {
+        var f = document.querySelector('#sib-form [name="' + name + '"]');
+        if (f) f.value = val;
+      }
+      function press(group, value) {
+        picker.querySelectorAll('[data-group="' + group + '"] .chip').forEach(function (c) {
+          c.setAttribute("aria-pressed", c.getAttribute("data-value") === value ? "true" : "false");
+        });
+      }
+      function sync() {
+        var morning = picker.querySelector('[data-group="time"] [data-value="Morning"]');
+        if (morning) {
+          morning.disabled = state.dayIsSun;
+          if (state.dayIsSun && state.time === "Morning") { state.time = ""; press("time", ""); }
+        }
+        var sms = document.getElementById("sms-ok");
+        var smsTxt = "SMS consent: " + (sms && sms.checked ? "yes" : "no");
+        var tourTxt = state.tour === "own" ? "Tour on my own" : "Tour with Travis";
+        var summary = document.getElementById("pick-summary");
+        var label = document.getElementById("submit-label");
+        setField("PROPERTY", HOMES[state.home]);
+        if (state.day) {
+          var when = state.day + (state.time ? " · " + state.time : " · any time");
+          setField("TIMELINE", "Tour request: " + when + " · " + tourTxt + " · " + HOMES[state.home] + " · " + smsTxt);
+          if (summary) summary.textContent = "Your pick: " + HOMES[state.home] + ", " + when + ", " + tourTxt.toLowerCase() + ".";
+          if (label) label.textContent = "Request my tour time";
+        } else {
+          setField("TIMELINE", "No tour time picked · " + tourTxt + " · " + HOMES[state.home] + " · " + smsTxt);
+          if (summary) summary.textContent = "";
+          if (label) label.textContent = "Send my question";
+        }
+      }
+      picker.addEventListener("click", function (e) {
+        var c = e.target.closest ? e.target.closest(".chip") : null;
+        if (!c || c.disabled) return;
+        var group = c.parentNode.getAttribute("data-group");
+        var v = c.getAttribute("data-value");
+        if (group === "day") { state.day = v; state.dayIsSun = c.getAttribute("data-sun") === "1"; }
+        else state[group] = v;
+        press(group, v);
+        sync();
+      });
+      document.querySelectorAll(".js-book").forEach(function (a) {
+        a.addEventListener("click", function () {
+          var h = a.getAttribute("data-home"), t = a.getAttribute("data-tour");
+          if (h && HOMES[h]) { state.home = h; press("home", h); }
+          if (t) { state.tour = t; press("tour", t); }
+          sync();
+        });
+      });
+      var smsBox = document.getElementById("sms-ok");
+      if (smsBox) smsBox.addEventListener("change", sync);
+      sync();
     })();
   </script>
   <script>
@@ -2298,6 +2461,11 @@
   var AUTOHIDE = Boolean(0);
 </script>
 <script defer src="https://sibforms.com/forms/end-form/build/main.js"></script>
-  <a class="chat-fab" id="chat-fab" href="chat/?utm_source=landing&amp;utm_medium=web&amp;utm_campaign=historymaker-forney&amp;utm_content=fab" aria-label="Chat with Sadie, Travis Pugh's assistant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg>Chat with Sadie</a>
+  <a class="chat-fab" id="chat-fab" href="chat/?utm_source=landing&amp;utm_medium=web&amp;utm_campaign=historymaker-forney&amp;utm_content=fab" aria-label="Chat with Sadie, Travis Pugh's AI assistant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg>Chat with Sadie (AI)</a>
+  <nav class="sticky-bar" aria-label="Quick actions">
+    <a class="sb-book" href="#book">Book a tour</a>
+    <a class="sb-alt" href="sms:+12143018071">Text</a>
+    <a class="sb-alt" href="tel:+12143018071">Call</a>
+  </nav>
 </body>
 </html>

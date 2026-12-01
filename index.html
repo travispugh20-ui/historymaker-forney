@@ -467,6 +467,21 @@
       .reasons { grid-template-columns: 1fr 1fr; }
       .lead-grid { grid-template-columns: 1fr 1.15fr; align-items: start; }
     }
+    .hero-grid { display: grid; gap: 1.4rem; align-items: center; }
+    .hero-photo { margin: 0; min-width: 0; }
+    .hero-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1500/658; object-fit: cover; border-radius: var(--radius); }
+    .hero-photo figcaption, .photo-strip figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 0.35rem; }
+    .photo-strip { margin: 0.5rem auto 2.5rem; }
+    .strip { display: grid; grid-auto-flow: column; grid-auto-columns: 78%; gap: 0.75rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.4rem; }
+    .strip figure { margin: 0; scroll-snap-align: start; min-width: 0; }
+    .strip img { display: block; width: 100%; aspect-ratio: 3/2; object-fit: cover; border-radius: var(--radius); }
+    .strip-note { margin-top: 0.6rem; }
+    @media (min-width: 800px) {
+      .hero-grid { grid-template-columns: 1.05fr 1fr; gap: 2.2rem; }
+      .hero-photo { order: 2; }
+      .hero-photo img { aspect-ratio: 4/3.4; }
+      .strip { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); overflow: visible; }
+    }
     .tour-choice { display: flex; flex-wrap: wrap; gap: 0.6rem 0.75rem; }
     .btn-tour { text-align: center; }
     .btn-tour-own { background: var(--charcoal); }
@@ -496,7 +511,12 @@
 
   <main>
     <section class="hero">
-      <div class="wrap">
+      <div class="wrap hero-grid">
+        <figure class="hero-photo">
+          <img src="assets/photos/stock/example_hero_two_story_brick.jpg" width="1500" height="658" alt="Example photo: a two-story red-brick suburban home with a two-car garage, white trim, and a landscaped front lawn" fetchpriority="high">
+          <figcaption>Example photos; actual home may differ.</figcaption>
+        </figure>
+        <div class="hero-copy">
         <p class="eyebrow">East DFW new homes</p>
         <h1>The builder is represented. Shouldn’t you be?</h1>
         <p class="fee-line">Expert guidance from your own broker. Builders and sellers cover broker fees.</p>
@@ -507,6 +527,7 @@
           <a class="btn btn-secondary" href="#ask">Ask a question</a>
         </div>
         <p class="fine" style="margin-top:0.9rem">A conversation or a booked showing does not make you a client.</p>
+        </div>
       </div>
     </section>
 
@@ -514,10 +535,13 @@
       <article class="home-card" id="gracehill">
         <div class="photo-col">
           <figure class="photo-main">
-            <img class="js-main-photo" src="assets/photos/web/1716_exterior.jpg" alt="Representative image: Olive III elevation, a single-story light-brick home with a two-car garage">
+            <img class="js-main-photo" src="assets/photos/stock/example_exterior_single_story.jpg" alt="Example photo: a newly built single-story home with gray siding, stone accents, and a two-car garage">
           </figure>
           <div class="gallery" role="list">
-            <button type="button" aria-current="true" data-src="assets/photos/web/1716_exterior.jpg" data-fit="cover" data-alt="Representative image: Olive III elevation, a single-story light-brick home with a two-car garage" data-cap="Representative image: Olive III elevation. This is a plan rendering, not a photograph of 1716 Gracehill Way. Provided by HistoryMaker Homes.">
+            <button type="button" aria-current="true" data-src="assets/photos/stock/example_exterior_single_story.jpg" data-fit="cover" data-alt="Example photo: a newly built single-story home with gray siding, stone accents, and a two-car garage" data-cap="Example photos; actual home may differ.">
+              <img src="assets/photos/stock/example_exterior_single_story.jpg" alt="">
+            </button>
+            <button type="button" data-src="assets/photos/web/1716_exterior.jpg" data-fit="cover" data-alt="Representative image: Olive III elevation, a single-story light-brick home with a two-car garage" data-cap="Representative image: Olive III elevation. This is a plan rendering, not a photograph of 1716 Gracehill Way. Provided by HistoryMaker Homes.">
               <img src="assets/photos/web/1716_exterior_thumb.jpg" alt="">
             </button>
             <button type="button" data-src="assets/photos/web/1716_kitchen.jpg" data-fit="cover" data-alt="Representative image: Olive III kitchen with an island and light gray cabinets" data-cap="Representative image: kitchen of the Olive III plan, photographed in an example home, not 1716 Gracehill Way. Provided by HistoryMaker Homes.">
@@ -551,7 +575,7 @@
               <img src="assets/photos/web/1716_floorplan.jpg" alt="">
             </button>
           </div>
-          <p class="photo-cap">Representative image: Olive III elevation. This is a plan rendering, not a photograph of 1716 Gracehill Way. Provided by HistoryMaker Homes.</p>
+          <p class="photo-cap">Example photos; actual home may differ.</p>
         </div>
         <div class="home-body">
           <div class="status">Ready now</div>
@@ -631,10 +655,13 @@
       <article class="home-card home-card--alt" id="cider-mill">
         <div class="photo-col">
           <figure class="photo-main">
-            <img class="js-main-photo" src="assets/photos/web/1206_exterior.jpg" alt="Representative image: Sequoia II elevation, a two-story brick home with a two-car garage">
+            <img class="js-main-photo" src="assets/photos/stock/example_exterior_two_story_brick.jpg" alt="Example photo: a two-story brick suburban home with a front lawn and an attached garage">
           </figure>
           <div class="gallery" role="list">
-            <button type="button" aria-current="true" data-src="assets/photos/web/1206_exterior.jpg" data-fit="cover" data-alt="Representative image: Sequoia II elevation, a two-story brick home with a two-car garage" data-cap="Representative image: Sequoia II elevation. This is a plan rendering, not a photograph of 1206 Cider Mill Lane. Provided by HistoryMaker Homes.">
+            <button type="button" aria-current="true" data-src="assets/photos/stock/example_exterior_two_story_brick.jpg" data-fit="cover" data-alt="Example photo: a two-story brick suburban home with a front lawn and an attached garage" data-cap="Example photos; actual home may differ.">
+              <img src="assets/photos/stock/example_exterior_two_story_brick.jpg" alt="">
+            </button>
+            <button type="button" data-src="assets/photos/web/1206_exterior.jpg" data-fit="cover" data-alt="Representative image: Sequoia II elevation, a two-story brick home with a two-car garage" data-cap="Representative image: Sequoia II elevation. This is a plan rendering, not a photograph of 1206 Cider Mill Lane. Provided by HistoryMaker Homes.">
               <img src="assets/photos/web/1206_exterior_thumb.jpg" alt="">
             </button>
             <button type="button" data-src="assets/photos/web/1206_kitchen.jpg" data-fit="cover" data-alt="Representative image: Sequoia II kitchen" data-cap="Representative image: kitchen of the Sequoia II plan, photographed in an example home, not 1206 Cider Mill Lane. Provided by HistoryMaker Homes.">
@@ -659,7 +686,7 @@
               <img src="assets/photos/web/1206_floorplan_2.jpg" alt="">
             </button>
           </div>
-          <p class="photo-cap">Representative image: Sequoia II elevation. This is a plan rendering, not a photograph of 1206 Cider Mill Lane. Provided by HistoryMaker Homes.</p>
+          <p class="photo-cap">Example photos; actual home may differ.</p>
         </div>
         <div class="home-body">
           <div class="status">Ready now</div>
@@ -725,6 +752,17 @@
         </div>
       </article>
       <p class="standin-note" id="est-note">Estimated figures shown for illustration; confirm with Travis before you buy. Figures marked <span class="est">(est.)</span> were not confirmed by the builder’s sales team and can differ by lot.</p>
+    </section>
+
+    <section class="photo-strip wrap" aria-labelledby="strip-heading">
+      <h2 id="strip-heading">Inside homes like these</h2>
+      <div class="strip" role="list">
+        <figure role="listitem"><img src="assets/photos/stock/example_kitchen.jpg" width="1100" height="733" loading="lazy" alt="Example photo: a bright kitchen with white shaker cabinets, a center island with bar stools, and stainless appliances"><figcaption>Kitchen</figcaption></figure>
+        <figure role="listitem"><img src="assets/photos/stock/example_living_room.jpg" width="1100" height="734" loading="lazy" alt="Example photo: a living room with a brick fireplace, a ceiling fan, and light neutral furniture"><figcaption>Living room</figcaption></figure>
+        <figure role="listitem"><img src="assets/photos/stock/example_primary_bedroom.jpg" width="1100" height="734" loading="lazy" alt="Example photo: a primary bedroom with a ceiling fan, large windows, and gray and white bedding"><figcaption>Primary bedroom</figcaption></figure>
+        <figure role="listitem"><img src="assets/photos/stock/example_open_plan.jpg" width="1100" height="825" loading="lazy" alt="Example photo: an open-plan kitchen and family room with a dark island, pendant lights, and wood floors"><figcaption>Open kitchen and family room</figcaption></figure>
+      </div>
+      <p class="fine strip-note">Example photos; actual home may differ. Stock photos from Pexels, not photos of 1716 Gracehill Way or 1206 Cider Mill Lane.</p>
     </section>
 
     <section class="why wrap" aria-labelledby="why-heading">

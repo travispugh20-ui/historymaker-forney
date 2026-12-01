@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>Chat with Sadie | Travis Pugh, Broker | TX Lic #463159-B</title>
+  <style>
+    :root { --orange: #D9662B; --cream: #F7F3EC; --charcoal: #2B2B2B; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--cream); color: var(--charcoal);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+    .bar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+      padding: 0.55rem 0.9rem; border-bottom: 3px solid var(--orange); background: var(--cream); flex: 0 0 auto; }
+    .bar a { color: var(--charcoal); font-weight: 600; text-decoration: none; font-size: 0.95rem; }
+    .bar .brand { font-weight: 700; font-size: 0.9rem; text-align: right; }
+    .bar .brand span { display: block; font-weight: 400; font-size: 0.8rem; }
+    #frame { flex: 1 1 auto; width: 100%; border: 0; display: none; background: #fff; }
+    .status { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; padding: 1.5rem; text-align: center; }
+    .status p { max-width: 28rem; line-height: 1.5; }
+    .btn { display: inline-block; background: var(--orange); color: #fff; font-weight: 700; text-decoration: none;
+      padding: 0.75rem 1.2rem; border-radius: 8px; margin-top: 0.5rem; }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <a href="../" id="back">&larr; Back to the homes</a>
+    <div class="brand">Travis Pugh, Broker<span>TX Lic #463159-B</span></div>
+  </div>
+  <div class="status" id="status"><p>Connecting you with Sadie, Travis’s assistant…</p></div>
+  <iframe id="frame" title="Chat with Sadie, Travis Pugh's assistant"></iframe>
+  <script>
+  (function () {
+    // Permanent chat address. The chat app runs on Travis's server behind a free tunnel whose
+    // address can change; chat-endpoint.json (same repo) always holds the current one.
+    var SOURCES = [
+      "../chat-endpoint.json?t=" + Date.now(),
+      "https://api.github.com/repos/travispugh20-ui/historymaker-forney/contents/chat-endpoint.json?ref=main"
+    ];
+    var statusEl = document.getElementById("status");
+    var frame = document.getElementById("frame");
+
+    function withTimeout(promise, ms) {
+      return Promise.race([promise, new Promise(function (_, rej) { setTimeout(function () { rej(new Error("timeout")); }, ms); })]);
+    }
+    function getEndpoint(src) {
+      var opts = { cache: "no-store" };
+      if (src.indexOf("api.github.com") >= 0) opts.headers = { "Accept": "application/vnd.github.raw+json" };
+      return withTimeout(fetch(src, opts), 8000).then(function (r) {
+        if (!r.ok) throw new Error("http " + r.status);
+        return r.json();
+      }).then(function (j) {
+        var u = (j && j.chat_url) || "";
+        if (!/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(u)) throw new Error("bad url");
+        return u;
+      });
+    }
+    function ping(base) {
+      return withTimeout(fetch(base + "/api/ping", { cache: "no-store" }), 8000).then(function (r) {
+        if (!r.ok) throw new Error("down");
+        return base;
+      });
+    }
+    function chatQuery() {
+      var q = new URLSearchParams(location.search);
+      q.delete("lead_id");
+      if (!q.get("utm_source")) q.set("utm_source", "chat-link");
+      return q.toString();
+    }
+    var tried = {};
+    function attempt(round) {
+      var chain = Promise.reject();
+      SOURCES.forEach(function (src) {
+        chain = chain.catch(function () {
+          return getEndpoint(src).then(function (u) {
+            if (tried[u + round]) throw new Error("seen");
+            tried[u + round] = 1;
+            return ping(u);
+          });
+        });
+      });
+      return chain;
+    }
+    function open(base) {
+      frame.src = base + "/?" + chatQuery();
+      statusEl.style.display = "none";
+      frame.style.display = "block";
+    }
+    function fail() {
+      statusEl.innerHTML = '<p>The chat is reconnecting. Please try again in a minute, or send Travis a question and he will get back to you.<br>' +
+        '<a class="btn" href="javascript:location.reload()">Try again</a> &nbsp; <a class="btn" href="../#ask">Ask Travis a question</a></p>';
+    }
+    var round = 0;
+    function run() {
+      attempt(round).then(open).catch(function () {
+        round += 1;
+        if (round < 4) setTimeout(run, 8000); else fail();
+      });
+    }
+    run();
+  })();
+  </script>
+</body>
+</html>

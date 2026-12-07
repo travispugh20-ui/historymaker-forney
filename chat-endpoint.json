@@ -1,5 +1,6 @@
 {
-  "chat_url": "https://gregory-categories-speaker-initial.trycloudflare.com",
-  "updated": "2026-12-02T06:25:38-06:00",
-  "mode": "TEST"
+  "mode": "STATIC",
+  "updated": "2026-12-07T07:50:00-06:00",
+  "lead_url": "",
+  "note": "Chat now runs on this GitHub Pages site (no Cloudflare tunnel). When lead_url is set to the Forney Chat Apps Script /exec URL, tour requests and questions are emailed to Travis. Until then, the chat posts through the same Brevo form already used on the tour page (HistoryMaker Test Leads). LIVE_SMS is off. Builder registration is not performed (SIMULATED / Travis handles it)."
 }

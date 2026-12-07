@@ -1,6 +1,6 @@
 {
   "mode": "STATIC",
-  "updated": "2026-12-07T07:50:00-06:00",
-  "lead_url": "",
-  "note": "Chat now runs on this GitHub Pages site (no Cloudflare tunnel). When lead_url is set to the Forney Chat Apps Script /exec URL, tour requests and questions are emailed to Travis. Until then, the chat posts through the same Brevo form already used on the tour page (HistoryMaker Test Leads). LIVE_SMS is off. Builder registration is not performed (SIMULATED / Travis handles it)."
+  "updated": "2026-12-07T08:03:00-06:00",
+  "lead_url": "https://script.google.com/macros/s/AKfycbxeP-7CrDu70SMTFVlOrs3UQ6nZLcm88p_Wrx3d3RNq4V9sNmA1sf8B5QDsyREpGAZSKQ/exec",
+  "note": "Chat runs on this GitHub Pages site (no Cloudflare tunnel). chat.js posts leads when lead_url is an https URL; mode STATIC is not a gate. lead_url is the Forney Chat Leads Apps Script /exec URL, which emails Travis. LIVE_SMS is off. Builder registration is not performed (SIMULATED / Travis handles it)."
 }
